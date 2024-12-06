@@ -1,11 +1,16 @@
 package Lab;
 
 import Lab.Beans.ScopedBean;
+
+import javax.annotation.PostConstruct;
+import javax.annotation.PreDestroy;
+
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Scope;
+import org.springframework.context.support.AbstractApplicationContext;
 
 /**
  * The @Configuration class is where the beans of your Spring project will be defined.
@@ -39,6 +44,7 @@ public class Application {
      * TODO: correct the following code so that a new ScopedBean is instantiated every time the labBean is requested.
      */
     @Bean
+    @Scope(value = "prototype")
     public ScopedBean labBean(){
         return new ScopedBean();
     }
@@ -72,6 +78,7 @@ public class Application {
         }else{
             System.out.println("success: b3 and b4 are not the same object.");
         }
+        ((AbstractApplicationContext) applicationContext).close();
     }
 
 }
